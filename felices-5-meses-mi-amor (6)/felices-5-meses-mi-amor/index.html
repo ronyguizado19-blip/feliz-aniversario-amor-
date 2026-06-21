@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0B132B">
+<title>Para Andrea, mi amor 💙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Fondo animado de estrellas y corazones flotantes, presente en toda la página -->
+<canvas id="sky-canvas"></canvas>
+<div id="floating-hearts"></div>
+
+<!-- ============ PANTALLA DE BIENVENIDA ============ -->
+<section id="welcome" class="screen active-screen">
+  <div class="welcome-inner">
+    <p class="eyebrow">para</p>
+    <h1 class="welcome-name">Andrea Britney</h1>
+    <p class="welcome-sub">mi amor</p>
+    <div class="welcome-divider" aria-hidden="true">
+      <span class="line"></span>
+      <span class="dot"></span>
+      <span class="line"></span>
+    </div>
+    <p class="welcome-text">Hice este pequeño rincón solo para nosotros.<br>Tócalo cuando estés lista, amor.</p>
+    <button id="enter-btn" class="btn-primary">
+      <span>Abrir con cariño</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ CONTENIDO PRINCIPAL (oculto hasta tocar "entrar") ============ -->
+<main id="main-content">
+
+  <!-- ---- HERO / CONTADOR ---- -->
+  <section id="hero" class="section">
+    <p class="eyebrow">5 meses de nosotros</p>
+    <h2 class="section-title">Nuestro tiempo juntos</h2>
+    <p class="section-sub">Desde el 21 de enero de 2026, contando cada momento a tu lado.</p>
+
+    <div id="counter" class="counter-grid" aria-live="polite">
+      <div class="counter-card">
+        <span class="counter-number" id="count-days">0</span>
+        <span class="counter-label">días</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-number" id="count-hours">0</span>
+        <span class="counter-label">horas</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-number" id="count-mins">0</span>
+        <span class="counter-label">minutos</span>
+      </div>
+      <div class="counter-card">
+        <span class="counter-number" id="count-secs">0</span>
+        <span class="counter-label">segundos</span>
+      </div>
+    </div>
+
+    <button class="scroll-hint" id="scroll-hint" aria-label="Bajar a la galería">
+      <span>sigamos</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </section>
+
+  <!-- ---- GALERÍA DE FOTOS ---- -->
+  <section id="gallery" class="section">
+    <p class="eyebrow">nuestros recuerdos</p>
+    <h2 class="section-title">Momentos contigo</h2>
+    <p class="section-sub">Cada foto es un instante que quiero recordar para siempre.</p>
+
+    <div id="gallery-grid" class="gallery-grid">
+      <!-- Las tarjetas de fotos se generan dinámicamente desde data.js -->
+    </div>
+  </section>
+
+  <!-- ---- LÍNEA DE TIEMPO ---- -->
+  <section id="timeline" class="section">
+    <p class="eyebrow">nuestra historia</p>
+    <h2 class="section-title">Cómo empezó todo</h2>
+    <p class="section-sub">Los momentos que más quiero conmigo, amor.</p>
+
+    <div id="timeline-list" class="timeline-list">
+      <!-- Los hitos se generan dinámicamente desde data.js -->
+    </div>
+  </section>
+
+  <!-- ---- CARTA INTERACTIVA ---- -->
+  <section id="letter" class="section">
+    <p class="eyebrow">algo que quiero decirte</p>
+    <h2 class="section-title">Una carta para ti</h2>
+
+    <div class="letter-wrap">
+      <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Abrir la carta">
+        <div class="envelope-back"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-letter">
+          <p class="envelope-seal">💙</p>
+        </div>
+        <p class="envelope-hint">toca el sobre para abrirlo</p>
+      </div>
+
+      <article id="letter-content" class="letter-content">
+        <p class="letter-greeting">Mi amor,</p>
+        <p>Hoy se cumplen 5 meses desde que decidimos caminar juntos, y quiero que sepas que cada día contigo se ha sentido como un regalo. Gracias por tu risa, por tus abrazos, por aguantarme y por elegirme una y otra vez.</p>
+        <p>Contigo aprendí que el amor también se construye en lo simple: una película, una mano que sostiene la mía, un mensaje de buenas noches. No necesito nada extraordinario cuando te tengo a ti.</p>
+        <p>Quiero seguir llenando esta línea de tiempo de momentos contigo, Andrea. Gracias por ser mi persona favorita.</p>
+        <p class="letter-signature">Te amo, hoy y siempre.<br>— Rony Iván 💙</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ---- SORPRESA FINAL ---- -->
+  <section id="finale" class="section">
+    <div id="finale-trigger-wrap">
+      <p class="eyebrow">una última cosa</p>
+      <h2 class="section-title">Antes de irte...</h2>
+      <p class="section-sub">Tengo una sorpresa más para ti.</p>
+      <button id="finale-btn" class="btn-primary">
+        <span>Tócame</span>
+      </button>
+    </div>
+
+    <div id="finale-reveal" class="finale-reveal">
+      <div class="finale-burst" id="finale-burst" aria-hidden="true"></div>
+      <p class="finale-emoji">💙</p>
+      <h3 class="finale-title">Feliz aniversario, mi amor</h3>
+      <p class="finale-text">
+        Gracias por estos 5 meses tan bonitos. Quiero seguir construyendo
+        contigo muchísimos meses y años más, lleno de risas, viajes,
+        películas y abrazos como los nuestros.<br><br>
+        Te amo, Andrea Britney. Hoy, mañana y siempre.
+      </p>
+      <p class="finale-footer">con todo mi corazón, Rony Iván 💙</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ CONTROLES DEL MODO PRESENTACIÓN ============ -->
+<div class="presentation-dots" id="presentation-dots"></div>
+
+<div class="presentation-controls" id="presentation-controls">
+  <button class="nav-btn nav-prev is-disabled" id="nav-prev" aria-label="Sección anterior">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Atrás</span>
+  </button>
+  <button class="nav-btn nav-next" id="nav-next" aria-label="Siguiente sección">
+    <span>Siguiente</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<!-- ============ MENÚ FLOTANTE DE NAVEGACIÓN RÁPIDA ============ -->
+<nav id="quick-nav" class="quick-nav" aria-label="Navegación rápida">
+  <button class="quick-nav-toggle" id="quick-nav-toggle" aria-label="Abrir menú de navegación">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="quick-nav-menu" id="quick-nav-menu">
+    <button class="quick-nav-item" data-target="hero">
+      <span class="quick-nav-icon">⏱</span><span>Contador</span>
+    </button>
+    <button class="quick-nav-item" data-target="gallery">
+      <span class="quick-nav-icon">🖼</span><span>Fotos</span>
+    </button>
+    <button class="quick-nav-item" data-target="timeline">
+      <span class="quick-nav-icon">📍</span><span>Historia</span>
+    </button>
+    <button class="quick-nav-item" data-target="letter">
+      <span class="quick-nav-icon">💌</span><span>Carta</span>
+    </button>
+    <button class="quick-nav-item" data-target="finale">
+      <span class="quick-nav-icon">💙</span><span>Sorpresa</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ BOTÓN FLOTANTE: COMPARTIR / VOLVER ARRIBA ============ -->
+<button id="back-to-top" class="back-to-top" aria-label="Volver al inicio">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M18 15l-6-6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<button id="share-btn" class="share-btn" aria-label="Compartir esta página">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div id="share-toast" class="share-toast">Enlace copiado 💙</div>
+
+<!-- ============ REPRODUCTOR DE MÚSICA (botón flotante) ============ -->
+<button id="music-toggle" class="music-toggle" aria-label="Reproducir o pausar música">
+  <svg id="music-icon-play" viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+  <svg id="music-icon-pause" viewBox="0 0 24 24" width="22" height="22" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>
+</button>
+<audio id="bg-music" loop preload="auto">
+  <source src="assets/audio/clair-de-lune.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Lightbox para ver fotos en grande -->
+<div id="lightbox" class="lightbox">
+  <button id="lightbox-close" class="lightbox-close" aria-label="Cerrar">✕</button>
+  <img id="lightbox-img" src="" alt="">
+  <p id="lightbox-caption" class="lightbox-caption"></p>
+</div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
